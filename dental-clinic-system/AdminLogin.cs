@@ -14,14 +14,14 @@ namespace Dclinic__system
 {
     public partial class AdminLogin : Form
     {
-        private DentalClinicContext _context;
-        private UserRepository _userRepo;
+        private DentalClinicContext context;
+        private UserRepository userRepo;
 
         public AdminLogin()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _userRepo = new UserRepository(_context);
+            context = new DentalClinicContext();
+            userRepo = new UserRepository(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += AdminLogin_FormClosing;
@@ -30,10 +30,10 @@ namespace Dclinic__system
         private void AdminLogin_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -54,7 +54,7 @@ namespace Dclinic__system
                 }
 
                 // Authenticate using "admin" username and provided password
-                var user = _userRepo.ValidateUser("admin", AdminPass.Text);
+                var user = userRepo.ValidateUser("admin", AdminPass.Text);
 
                 if (user != null)
                 {

@@ -43,3 +43,27 @@ C:\Users\PCY\Desktop\C_Sharp_Project\dental-clinic-system-c--master\dental-clini
 C:\Users\PCY\Desktop\C_Sharp_Project\dental-clinic-system-c--master\dental-clinic-system-c--master\obj\Debug\Dclinic  system.csproj.CopyComplete
 C:\Users\PCY\Desktop\C_Sharp_Project\dental-clinic-system-c--master\dental-clinic-system-c--master\obj\Debug\Dclinic  system.exe
 C:\Users\PCY\Desktop\C_Sharp_Project\dental-clinic-system-c--master\dental-clinic-system-c--master\obj\Debug\Dclinic  system.pdb
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\Program.cs
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\Dclinic  system.exe.config
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\Dclinic  system.exe
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\Dclinic  system.pdb
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\EntityFramework.dll
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\EntityFramework.xml
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.AdminLogin.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.AppointmentForm.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.DashBoard.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.Doctors.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.Login.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.PatientForm.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.prescription.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.Splash.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.Properties.Resources.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.Treatment.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic__system.UserForm.resources
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic  system.csproj.GenerateResource.cache
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic  system.csproj.CoreCompileInputs.cache
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic  system.csproj.CopyComplete
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic  system.exe
+C:\Users\PCY\Desktop\C-sharp-Project\dental-clinic-system\dental-clinic-system\obj\Debug\Dclinic  system.pdb

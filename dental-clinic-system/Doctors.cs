@@ -11,14 +11,14 @@ namespace Dclinic__system
 {
     public partial class Doctors : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Doctor> _doctorRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Doctor> doctorRepo;
 
         public Doctors()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _doctorRepo = new Repository<Doctor>(_context);
+            context = new DentalClinicContext();
+            doctorRepo = new Repository<Doctor>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += Doctors_FormClosing;
@@ -27,10 +27,10 @@ namespace Dclinic__system
         private void Doctors_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -43,7 +43,7 @@ namespace Dclinic__system
         {
             try
             {
-                var doctors = _doctorRepo.GetAll().ToList();
+                var doctors = doctorRepo.GetAll().ToList();
                 DDGV.DataSource = doctors;
             }
             catch (Exception ex)
@@ -74,8 +74,8 @@ namespace Dclinic__system
                     DocEmail = emailTb.Text.Trim()
                 };
 
-                _doctorRepo.Add(doctor);
-                _doctorRepo.Save();
+                doctorRepo.Add(doctor);
+                doctorRepo.Save();
 
                 MessageBox.Show("Doctor Added Successfully");
                 clear();
@@ -96,8 +96,8 @@ namespace Dclinic__system
                 try
                 {
                     int id = Convert.ToInt32(DDGV.Rows[e.RowIndex].Cells["DocId"].Value);
-                    _doctorRepo.Delete(id);
-                    _doctorRepo.Save();
+                    doctorRepo.Delete(id);
+                    doctorRepo.Save();
                     MessageBox.Show("Deleted Successfully");
                     loadrecord();
                 }
@@ -122,7 +122,7 @@ namespace Dclinic__system
             // Search functionality
             try
             {
-                var doctors = _doctorRepo.Find(d => d.DocName.Contains(DocNameTb.Text)).ToList();
+                var doctors = doctorRepo.Find(d => d.DocName.Contains(DocNameTb.Text)).ToList();
                 DDGV.DataSource = doctors;
             }
             catch (Exception ex)

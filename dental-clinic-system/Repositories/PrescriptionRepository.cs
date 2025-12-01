@@ -15,7 +15,7 @@ namespace Dclinic__system.Repositories
         // Get prescriptions by patient name
         public IEnumerable<Prescription> GetByPatient(string patientName)
         {
-            return _dbSet.Where(p => p.PatName == patientName).ToList();
+            return dbSet.Where(p => p.PatName == patientName).ToList();
         }
     }
 }

@@ -15,18 +15,18 @@ namespace Dclinic__system
 {
     public partial class DashBoard : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Appointment> _appointmentRepo;
-        private readonly Repository<Patient> _patientRepo;
-        private readonly Repository<User> _userRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Appointment> appointmentRepo;
+        private readonly Repository<Patient> patientRepo;
+        private readonly Repository<User> userRepo;
 
         public DashBoard()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _appointmentRepo = new Repository<Appointment>(_context);
-            _patientRepo = new Repository<Patient>(_context);
-            _userRepo = new Repository<User>(_context);
+            context = new DentalClinicContext();
+            appointmentRepo = new Repository<Appointment>(context);
+            patientRepo = new Repository<Patient>(context);
+            userRepo = new Repository<User>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += DashBoard_FormClosing;
@@ -35,10 +35,10 @@ namespace Dclinic__system
         private void DashBoard_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -51,9 +51,9 @@ namespace Dclinic__system
                 Patients.Value = 100;
 
                 // Get counts using Entity Framework
-                int appointmentCount = _appointmentRepo.Count();
-                int patientCount = _patientRepo.Count();
-                int userCount = _userRepo.Count();
+                int appointmentCount = appointmentRepo.Count();
+                int patientCount = patientRepo.Count();
+                int userCount = userRepo.Count();
 
                 // Update labels
                 Pendinglbl.Text = appointmentCount.ToString();

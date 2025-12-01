@@ -10,16 +10,16 @@ namespace Dclinic__system
 {
     public partial class prescription : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Prescription> _prescriptionRepo;
-        private readonly Repository<Appointment> _appointmentRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Prescription> prescriptionRepo;
+        private readonly Repository<Appointment> appointmentRepo;
 
         public prescription()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _prescriptionRepo = new Repository<Prescription>(_context);
-            _appointmentRepo = new Repository<Appointment>(_context);
+            context = new DentalClinicContext();
+            prescriptionRepo = new Repository<Prescription>(context);
+            appointmentRepo = new Repository<Appointment>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += Prescription_FormClosing;
@@ -28,10 +28,10 @@ namespace Dclinic__system
         private void Prescription_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -47,7 +47,7 @@ namespace Dclinic__system
             try
             {
                 // Get patients who have appointments
-                var appointments = _appointmentRepo.GetAll()
+                var appointments = appointmentRepo.GetAll()
                     .Select(a => new { a.PatientName })
                     .Distinct()
                     .ToList();
@@ -66,7 +66,7 @@ namespace Dclinic__system
         {
             try
             {
-                var prescriptions = _prescriptionRepo.GetAll().ToList();
+                var prescriptions = prescriptionRepo.GetAll().ToList();
                 PresDGV.DataSource = prescriptions;
             }
             catch (Exception ex)
@@ -120,8 +120,8 @@ namespace Dclinic__system
                     PrescQty = quantity
                 };
 
-                _prescriptionRepo.Add(prescription);
-                _prescriptionRepo.Save();
+                prescriptionRepo.Add(prescription);
+                prescriptionRepo.Save();
 
                 MessageBox.Show("Prescription Successfully Recorded");
                 Populate();
@@ -145,8 +145,8 @@ namespace Dclinic__system
             {
                 try
                 {
-                    _prescriptionRepo.Delete(key);
-                    _prescriptionRepo.Save();
+                    prescriptionRepo.Delete(key);
+                    prescriptionRepo.Save();
                     MessageBox.Show("Deleted SUCCESSFULLY");
                     Populate();
                     clear();

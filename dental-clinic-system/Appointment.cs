@@ -10,18 +10,18 @@ namespace Dclinic__system
 {
     public partial class AppointmentForm : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Appointment> _appointmentRepo;
-        private readonly Repository<Patient> _patientRepo;
-        private readonly Repository<Doctor> _doctorRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Appointment> appointmentRepo;
+        private readonly Repository<Patient> patientRepo;
+        private readonly Repository<Doctor> doctorRepo;
 
         public AppointmentForm()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _appointmentRepo = new Repository<Appointment>(_context);
-            _patientRepo = new Repository<Patient>(_context);
-            _doctorRepo = new Repository<Doctor>(_context);
+            context = new DentalClinicContext();
+            appointmentRepo = new Repository<Appointment>(context);
+            patientRepo = new Repository<Patient>(context);
+            doctorRepo = new Repository<Doctor>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += AppointmentForm_FormClosing;
@@ -30,10 +30,10 @@ namespace Dclinic__system
         private void AppointmentForm_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -48,7 +48,7 @@ namespace Dclinic__system
         {
             try
             {
-                var patients = _patientRepo.GetAll().ToList();
+                var patients = patientRepo.GetAll().ToList();
                 PatientCb.DataSource = patients;
                 PatientCb.DisplayMember = "PatName";
                 PatientCb.ValueMember = "PatName";
@@ -63,7 +63,7 @@ namespace Dclinic__system
         {
             try
             {
-                var doctors = _doctorRepo.GetAll().ToList();
+                var doctors = doctorRepo.GetAll().ToList();
                 DocCb.DataSource = doctors;
                 DocCb.DisplayMember = "DocName";
                 DocCb.ValueMember = "DocName";
@@ -78,7 +78,7 @@ namespace Dclinic__system
         {
             try
             {
-                var appointments = _appointmentRepo.GetAll().ToList();
+                var appointments = appointmentRepo.GetAll().ToList();
                 AppointmentDGV.DataSource = appointments;
             }
             catch (Exception ex)
@@ -102,7 +102,7 @@ namespace Dclinic__system
                 DateTime date = Date.Value.Date;
 
                 // Check for existing appointment
-                var existingAppointment = _appointmentRepo.Find(a => 
+                var existingAppointment = appointmentRepo.Find(a => 
                     a.DoctorName == doctorName && 
                     a.ApTime == time && 
                     a.ApDate == date).FirstOrDefault();
@@ -121,8 +121,8 @@ namespace Dclinic__system
                     DoctorName = doctorName
                 };
 
-                _appointmentRepo.Add(appointment);
-                _appointmentRepo.Save();
+                appointmentRepo.Add(appointment);
+                appointmentRepo.Save();
 
                 MessageBox.Show("Appointment Successfully Recorded");
                 Populate();
@@ -146,8 +146,8 @@ namespace Dclinic__system
             {
                 try
                 {
-                    _appointmentRepo.Delete(Key);
-                    _appointmentRepo.Save();
+                    appointmentRepo.Delete(Key);
+                    appointmentRepo.Save();
                     MessageBox.Show("Appointment Deleted SUCCESSFULLY");
                     Populate();
                     Key = 0;

@@ -10,15 +10,15 @@ namespace Dclinic__system
 {
     public partial class Treatment : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Models.Treatment> _treatmentRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Models.Treatment> treatmentRepo;
         private int Key = 0;
 
         public Treatment()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _treatmentRepo = new Repository<Models.Treatment>(_context);
+            context = new DentalClinicContext();
+            treatmentRepo = new Repository<Models.Treatment>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += Treatment_FormClosing;
@@ -27,10 +27,10 @@ namespace Dclinic__system
         private void Treatment_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -57,8 +57,8 @@ namespace Dclinic__system
                     TreatDesc = TreatDesc.Text.Trim()
                 };
 
-                _treatmentRepo.Add(treatment);
-                _treatmentRepo.Save();
+                treatmentRepo.Add(treatment);
+                treatmentRepo.Save();
 
                 MessageBox.Show("Treatment Successfully Added", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Populate();
@@ -82,7 +82,7 @@ namespace Dclinic__system
         {
             try
             {
-                var treatments = _treatmentRepo.GetAll().ToList();
+                var treatments = treatmentRepo.GetAll().ToList();
                 TreatmentDGV.DataSource = treatments;
             }
             catch (Exception ex)
@@ -118,15 +118,15 @@ namespace Dclinic__system
                     return;
                 }
 
-                var treatment = _treatmentRepo.GetById(Key);
-                if (treatment != null)
-                {
-                    treatment.TreatName = TreatNameTb.Text.Trim();
-                    treatment.TreatCost = cost;
-                    treatment.TreatDesc = TreatDesc.Text.Trim();
+                    var treatment = treatmentRepo.GetById(Key);
+                    if (treatment != null)
+                    {
+                        treatment.TreatName = TreatNameTb.Text.Trim();
+                        treatment.TreatCost = cost;
+                        treatment.TreatDesc = TreatDesc.Text.Trim();
 
-                    _treatmentRepo.Update(treatment);
-                    _treatmentRepo.Save();
+                        treatmentRepo.Update(treatment);
+                        treatmentRepo.Save();
 
                     MessageBox.Show("Treatment Updated SUCCESSFULLY", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Populate();
@@ -151,8 +151,8 @@ namespace Dclinic__system
             {
                 if (MessageBox.Show("Are you sure you want to delete this treatment?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    _treatmentRepo.Delete(Key);
-                    _treatmentRepo.Save();
+                    treatmentRepo.Delete(Key);
+                    treatmentRepo.Save();
 
                     MessageBox.Show("Treatment Deleted SUCCESSFULLY", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Populate();

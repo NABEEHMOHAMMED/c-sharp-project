@@ -10,14 +10,14 @@ namespace Dclinic__system
 {
     public partial class PatientForm : Form
     {
-        private DentalClinicContext _context;
-        private readonly Repository<Patient> _patientRepo;
+        private DentalClinicContext context;
+        private readonly Repository<Patient> patientRepo;
 
         public PatientForm()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _patientRepo = new Repository<Patient>(_context);
+            context = new DentalClinicContext();
+            patientRepo = new Repository<Patient>(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += PatientForm_FormClosing;
@@ -26,10 +26,10 @@ namespace Dclinic__system
         private void PatientForm_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -49,7 +49,7 @@ namespace Dclinic__system
         {
             try
             {
-                var patients = _patientRepo.GetAll().ToList();
+                var patients = patientRepo.GetAll().ToList();
                 PatientDGV.DataSource = patients;
             }
             catch (Exception ex)
@@ -101,8 +101,8 @@ namespace Dclinic__system
                     PatCnic = CnicTb.Text.Trim()
                 };
 
-                _patientRepo.Add(patient);
-                _patientRepo.Save();
+                patientRepo.Add(patient);
+                patientRepo.Save();
 
                 MessageBox.Show("Patient added successfully", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -129,8 +129,8 @@ namespace Dclinic__system
             {
                 try
                 {
-                    _patientRepo.Delete(Key);
-                    _patientRepo.Save();
+                    patientRepo.Delete(Key);
+                    patientRepo.Save();
                     MessageBox.Show("Patient Deleted SUCCESSFULLY");
                     Populate();
                     Key = 0;
@@ -296,7 +296,7 @@ namespace Dclinic__system
                 }
 
                 // Get the patient from database
-                var patient = _patientRepo.GetById(Key);
+                var patient = patientRepo.GetById(Key);
                 
                 if (patient == null)
                 {
@@ -315,8 +315,8 @@ namespace Dclinic__system
                 patient.PatCnic = CnicTb.Text.Trim();
 
                 // Save changes
-                _patientRepo.Update(patient);
-                _patientRepo.Save();
+                patientRepo.Update(patient);
+                patientRepo.Save();
 
                 MessageBox.Show("Patient updated successfully", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);

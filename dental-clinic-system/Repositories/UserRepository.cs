@@ -18,7 +18,7 @@ namespace Dclinic__system.Repositories
         /// </summary>
         public User GetByUsername(string username)
         {
-            return _dbSet.FirstOrDefault(u => u.UserName == username);
+            return dbSet.FirstOrDefault(u => u.UserName == username);
         }
 
         /// <summary>
@@ -26,7 +26,7 @@ namespace Dclinic__system.Repositories
         /// </summary>
         public User ValidateUser(string username, string password)
         {
-            return _dbSet.FirstOrDefault(u => 
+            return dbSet.FirstOrDefault(u => 
                 u.UserName == username && 
                 u.UserPassword == password);
         }

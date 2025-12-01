@@ -14,13 +14,13 @@ namespace Dclinic__system.Repositories
         // Get doctor by phone number
         public Doctor GetByPhone(string phone)
         {
-            return _dbSet.FirstOrDefault(d => d.DocPhone == phone);
+            return dbSet.FirstOrDefault(d => d.DocPhone == phone);
         }
 
         // Search doctors by name
         public IEnumerable<Doctor> SearchByName(string name)
         {
-            return _dbSet.Where(d => d.DocName.Contains(name)).ToList();
+            return dbSet.Where(d => d.DocName.Contains(name)).ToList();
         }
     }
 }

@@ -19,7 +19,7 @@
                 {
                     components.Dispose();
                 }
-                _context?.Dispose();
+                context?.Dispose();
             }
             base.Dispose(disposing);
         }

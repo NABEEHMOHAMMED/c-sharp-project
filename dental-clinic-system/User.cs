@@ -10,14 +10,14 @@ namespace Dclinic__system
 {
     public partial class UserForm : Form
     {
-        private DentalClinicContext _context;
-        private readonly UserRepository _userRepo;
+        private DentalClinicContext context;
+        private readonly UserRepository userRepo;
 
         public UserForm()
         {
             InitializeComponent();
-            _context = new DentalClinicContext();
-            _userRepo = new UserRepository(_context);
+            context = new DentalClinicContext();
+            userRepo = new UserRepository(context);
             
             // Subscribe to FormClosing to dispose DbContext
             this.FormClosing += UserForm_FormClosing;
@@ -26,10 +26,10 @@ namespace Dclinic__system
         private void UserForm_FormClosing(object sender, System.Windows.Forms.FormClosingEventArgs e)
         {
             // Dispose DbContext when form is closing
-            if (_context != null)
+            if (context != null)
             {
-                _context.Dispose();
-                _context = null;
+                context.Dispose();
+                context = null;
             }
         }
 
@@ -42,7 +42,7 @@ namespace Dclinic__system
         {
             try
             {
-                var users = _userRepo.GetAll().ToList();
+                var users = userRepo.GetAll().ToList();
                 UserDGV.DataSource = users;
             }
             catch (Exception ex)
@@ -78,8 +78,8 @@ namespace Dclinic__system
                     Phone = PhoneTb.Text.Trim()
                 };
 
-                _userRepo.Add(user);
-                _userRepo.Save();
+                userRepo.Add(user);
+                userRepo.Save();
 
                 MessageBox.Show("User Successfully Added");
                 Populate();
@@ -103,8 +103,8 @@ namespace Dclinic__system
             {
                 try
                 {
-                    _userRepo.Delete(Key);
-                    _userRepo.Save();
+                    userRepo.Delete(Key);
+                    userRepo.Save();
                     MessageBox.Show("User Deleted SUCCESSFULLY");
                     Populate();
                     clear();
